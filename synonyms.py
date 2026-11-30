@@ -1,4 +1,4 @@
-'''Semantic Similarity: starter code
+t'''Semantic Similarity: starter code
 
 Author: Michael Guerzhoy. Last modified: Nov. 20, 2023.
 '''
@@ -16,7 +16,7 @@ def norm(vec):
     return math.sqrt(sum_of_squares)
 
 
-def cosine_similarity(vec1, vec2):
+def cosine_similarity(vec1, vec2): ##
     dot_product = 0
     for x in vec1:
         if x in vec2:
@@ -24,17 +24,17 @@ def cosine_similarity(vec1, vec2):
     return dot_product / (norm(vec1) * norm(vec2))
 
 
-def build_semantic_descriptors(sentences):
+def build_semantic_descriptors(sentences): ## this breaks sentancescs (paragrpahs) into a sentence per wprd
     main_dictionary = {}  # the big dictionary
     for sentence in sentences:
         # Make our own list of the words in this sentence, take away repeats.
         unique = []
-        for word in sentence:
+        for word in sentence: #On
             if word not in unique:  # only add it the first time, no duplicate words
                 unique.append(word)
 
         for word in unique:
-            if word not in main_dictionary:
+            if word not in main_dictionary: #0n^2 (i: 1, when ;4)
                 main_dictionary[word] = {}
             for i in unique:
                 if i != word:  # a word doesn't count as appearing with itself
@@ -72,10 +72,11 @@ def build_semantic_descriptors_from_files(filenames):
     text = text.replace(":", " ")
     text = text.replace(";", " ")
 
+
     # 5. Split into sentences, then each sentence into words.
     sentences = []
-    for i in text.split("."):
-        words = i.split()
+    for i in text.split("."): # spilt setences and we using period becasue we changed everything into a period above
+        words = i.split() # words spilt by the space by sentence
         if len(words) > 0:  # skip empty sentences
             sentences.append(words)
     return build_semantic_descriptors(sentences)
@@ -88,14 +89,14 @@ def most_similar_word(word, choices, semantic_descriptors, similarity_fn):
     '''
 
     best_choice = choices[0]
-    best_score = float('-inf') # sets best score to be negative infinity so it's smaller than any real score
+    best_score = float('-inf') # sets best score to be negative infinity so it's smaller than any real score, for the love of the game :)
 
     for choice in choices:
         if word in semantic_descriptors and \
            choice in semantic_descriptors and \
            len(semantic_descriptors[word]) > 0 and \
            len(semantic_descriptors[choice]) > 0:
-               score = similarity_fn(semantic_descriptors[word], semantic_descriptors[choice])
+               score = similarity_fn(semantic_descriptors[word], semantic_descriptors[choice]) #only the heavens above know how this works
         else:
             score = -1 # can't compare e.g. "xyz"
         if score > best_score:
@@ -116,7 +117,7 @@ def run_similarity_test(filename, semantic_descriptors, similarity_fn):
     f = open(filename, "r", encoding = "latin1")
     for line in f: # cause one line is one question
         parts = line.split()
-        if len(parts) < 3:
+        if len(parts) < 3: #why
             continue
         word = parts[0]
         answer = parts[1]
